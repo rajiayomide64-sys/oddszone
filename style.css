@@ -1,0 +1,774 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #081B33;
+    color: #FFFFFF;
+    line-height: 1.6;
+}
+
+header {
+    background: #102D4D;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    color: #22A6F2;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #22A6F2;
+}
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section {
+    background: #102D4D;
+    margin: 25px 0;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+section h2 {
+    color: #22A6F2;
+    margin-bottom: 18px;
+}
+
+#home {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+#home h2 {
+    font-size: 32px;
+}
+
+button {
+    background: #22A6F2;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 6px 3px;
+}
+
+button:hover {
+    background: #087FC2;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.dashboard-card {
+    background: #081B33;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.dashboard-card h3 {
+    color: #B9CDE0;
+    font-size: 15px;
+}
+
+.dashboard-card p {
+    font-size: 24px;
+    color: #22A6F2;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#wallet h3 {
+    color: #22A6F2;
+    font-size: 28px;
+}
+
+.match-card {
+    background: linear-gradient(145deg, #102D4D, #164B78);
+    padding: 22px;
+    margin: 18px 0;
+    border-radius: 16px;
+    border: 1px solid #22A6F2;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.match-card:hover {
+    transform: translateY(-4px);
+}
+
+
+.match-card h3 {
+    margin-bottom: 12px;
+}
+
+#bet-list {
+    margin-bottom: 15px;
+}
+
+.bet-item {
+    background: #081B33;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+#stake {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #22A6F2;
+    border-radius: 7px;
+    background: #081B33;
+    color: #FFFFFF;
+}
+
+#activity p {
+    color: #B9CDE0;
+}
+
+footer {
+    background: #102D4D;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    color: #B9CDE0;
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #home h2 {
+        font-size: 25px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    section {
+        padding: 18px;
+    }
+}
+.category-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.category-buttons button {
+    background: #102D4D;
+    border: 1px solid #22A6F2;
+    color: #FFFFFF;
+    padding: 12px 20px;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.category-buttons button:hover {
+    background: #22A6F2;
+    transform: translateY(-2px);
+}.match-card {
+    border: 1px solid #1B456B;
+    transition: 0.3s ease;
+}
+
+.match-card:hover {
+    border-color: #22A6F2;
+    transform: translateY(-3px);
+}
+
+.match-card h3 {
+    color: #FFFFFF;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.match-card button {
+    min-width: 100px;
+    padding: 12px 16px;
+    background: #102D4D;
+    color: #FFFFFF;
+    border: 1px solid #22A6F2;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.match-card button:hover {
+    background: #22A6F2;
+    color: #FFFFFF;
+}
+/* BET SLIP DESIGN */
+
+#bet-slip {
+    background: #102D4D;
+    border: 1px solid #22A6F2;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.bet-item {
+    background: #081B33;
+    border: 1px solid #1B456B;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.bet-item button {
+    background: #E74C3C;
+}
+
+.bet-item button:hover {
+    background: #C0392B;
+}
+
+#combined-odds,
+#potential-return {
+    color: #22A6F2;
+    font-weight: bold;
+}
+#wallet input {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    padding: 12px;
+    margin: 10px 0 15px;
+    border: 1px solid #22A6F2;
+    border-radius: 7px;
+    background: #081B33;
+    color: #FFFFFF;
+    outline: none;
+}
+
+#wallet input:focus {
+    border-color: #FFFFFF;
+    box-shadow: 0 0 8px #22A6F2;
+}
+
+#wallet label {
+    display: block;
+    color: #B9CDE0;
+    margin-top: 15px;
+}
+.dashboard-card {
+    border: 1px solid #1B456B;
+    transition: 0.3s ease;
+}
+
+.dashboard-card:hover {
+    border-color: #22A6F2;
+    transform: translateY(-4px);
+}
+
+.dashboard-card p {
+    letter-spacing: 1px;
+}
+#activity {
+    border: 1px solid #1B456B;
+}
+/* TRANSACTION HISTORY DESIGN */
+
+#transactions-list p {
+    background: #102D4D;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border-left: 4px solid #22A6F2;
+    color: #FFFFFF;
+    overflow-wrap: anywhere;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.category-buttons button.active {
+    background: #22A6F2;
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+    box-shadow: 0 0 10px rgba(34, 166, 242, 0.4);
+}
+.match-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.match-status.upcoming {
+    background: #173D5C;
+    color: #22A6F2;
+}
+
+.match-time {
+    color: #B9CDE0;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+.match-status.live {
+    background: #4A1717;
+    color: #FF5555;
+    border: 1px solid #FF5555;
+}
+.match-status.live {
+    animation: livePulse 1.5s infinite;
+}
+
+@keyframes livePulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+.match-date {
+    color: #22A6F2;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+.match-card[data-live="true"] {
+    border: 1px solid #FF5555;
+    box-shadow: 0 0 12px rgba(255, 85, 85, 0.25);
+}
+
+.match-card[data-live="true"]:hover {
+    border-color: #FF2222;
+    box-shadow: 0 0 18px rgba(255, 85, 85, 0.5);
+}
+.match-search {
+    margin-bottom: 20px;
+}
+
+.match-search input {
+    width: 100%;
+    max-width: 450px;
+    padding: 14px;
+    border: 1px solid #22A6F2;
+    border-radius: 8px;
+    background: #102D4D;
+    color: #FFFFFF;
+    font-size: 15px;
+    outline: none;
+}
+
+.match-search input::placeholder {
+    color: #B9CDE0;
+}
+
+.match-search input:focus {
+    border-color: #FFFFFF;
+    box-shadow: 0 0 10px rgba(34, 166, 242, 0.4);
+}
+.sport-badge {
+    display: inline-block;
+    background: #173D5C;
+    color: #22A6F2;
+    border: 1px solid #22A6F2;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+.match-card button.selected {
+    background: #22A6F2;
+    color: #FFFFFF;
+    border: 1px solid #FFFFFF;
+    box-shadow: 0 0 12px rgba(34, 166, 242, 0.6);
+    transform: translateY(-2px);
+}
+#statistics {
+    border: 1px solid #1B456B;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+#statistics h2 {
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stats-card {
+    background: #102D4D;
+    border: 1px solid #22A6F2;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 12px rgba(34, 166, 242, 0.4);
+}
+
+.stats-card h3 {
+    color: #B9CDE0;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.stats-card p {
+    color: #22A6F2;
+    font-size: 26px;
+    font-weight: bold;
+}
+@media (max-width: 600px) {
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-card {
+        padding: 16px;
+    }
+
+    .stats-card h3 {
+        font-size: 14px;
+    }
+
+    .stats-card p {
+        font-size: 23px;
+    }
+}
+
+.match-details-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.match-details-content {
+    background: #102D4D;
+    border: 2px solid #22A6F2;
+    border-radius: 15px;
+    padding: 30px;
+    width: 100%;
+    max-width: 450px;
+    color: #FFFFFF;
+    position: relative;
+    box-shadow: 0 0 25px rgba(34, 166, 242, 0.4);
+}
+
+.match-details-content h2 {
+    color: #22A6F2;
+    margin-bottom: 20px;
+}
+
+.match-details-content p {
+    color: #FFFFFF;
+    margin: 12px 0;
+    font-size: 16px;
+}
+
+.close-details {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: #E74C3C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    font-size: 22px;
+    padding: 4px 12px;
+    cursor: pointer;
+}
+/* WALLET DASHBOARD DESIGN */
+
+.wallet-container {
+    display: flex;
+    justify-content: center;
+    padding: 25px 15px;
+}
+
+.wallet-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 30px;
+    background: linear-gradient(135deg, #102D4D, #164B78);
+    border: 1px solid #22A6F2;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.wallet-card h3 {
+    color: #B9CDE0;
+    margin: 15px 0;
+}
+
+#wallet-balance {
+    color: #22A6F2;
+    font-size: 38px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.wallet-card p {
+    color: #B9CDE0;
+}
+
+.wallet-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.wallet-actions button {
+    background: #22A6F2;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.wallet-actions button:hover {
+    background: #1688CC;
+}
+/* ODDSZONE DASHBOARD DESIGN */
+
+.dashboard-subtitle {
+    text-align: center;
+    color: #B9CDE0;
+    margin-bottom: 25px;
+}
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.dashboard-card {
+    background: linear-gradient(145deg, #102D4D, #164B78);
+    border: 1px solid #22A6F2;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    color: #FFFFFF;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.dashboard-card h3 {
+    color: #B9CDE0;
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    color: #22A6F2;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.dashboard-card span {
+    color: #B9CDE0;
+    font-size: 13px;
+}
+/* MATCH RESULTS DESIGN */
+
+.results-description {
+    text-align: center;
+    color: #B9CDE0;
+    margin-bottom: 25px;
+}
+
+.results-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.result-card {
+    width: 100%;
+    max-width: 500px;
+    background: linear-gradient(145deg, #102D4D, #164B78);
+    border: 1px solid #22A6F2;
+    border-radius: 16px;
+    padding: 25px;
+    color: #FFFFFF;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.result-header,
+.result-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.result-header {
+    color: #22A6F2;
+    font-weight: bold;
+}
+
+.full-time {
+    color: #22C55E;
+}
+
+.result-competition {
+    color: #B9CDE0;
+    text-align: center;
+    margin: 25px 0 15px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.result-teams {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+}
+
+.result-team h2 {
+    color: #22A6F2;
+    font-size: 38px;
+    margin: 10px 0;
+}
+
+.result-team p {
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+.result-separator {
+    color: #B9CDE0;
+    font-weight: bold;
+}
+
+.result-footer {
+    border-top: 1px solid #31516F;
+    margin-top: 25px;
+    padding-top: 15px;
+    color: #B9CDE0;
+    font-size: 12px;
+}
+/* ODDSZONE MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+
+    .match-card {
+        padding: 16px;
+        margin: 12px 0;
+    }
+
+    .match-card button {
+        min-width: 85px;
+        padding: 10px;
+    }
+
+    .wallet-card {
+        padding: 20px;
+    }
+
+    .wallet-actions button {
+        width: 100%;
+    }
+
+    #bet-slip {
+        padding: 16px;
+    }
+
+    .bet-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .result-card {
+        padding: 18px;
+    }
+
+    .result-team h2 {
+        font-size: 30px;
+    }
+
+}

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODDSZONE - Sports Prediction Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <h1>ODDSZONE</h1>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#wallet">Wallet</a>
+        <a href="#statistics">Statistics</a>
+        <a href="#match-results">Results</a>
+        <a href="#matches">Matches</a>
+        <a href="#bet-slip">Bet Slip</a>
+    </nav>
+</header>
+
+<main>
+
+    <section id="home">
+        <div class="hero-content">
+            <h2>Welcome to ODDSZONE</h2>
+            <p>Your sports prediction demo platform.</p>
+            <p>Explore sample matches and test predictions using virtual coins.</p>
+            <a href="#matches" class="hero-button">Explore Matches</a>
+        </div>
+    </section>
+
+    <section id="dashboard">
+    <h2>ODDSZONE Dashboard</h2>
+
+    <p class="dashboard-subtitle">
+        Your sports prediction overview
+    </p>
+
+    <div class="dashboard-container">
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">💰</div>
+            <h3>Virtual Balance</h3>
+            <p id="dashboard-balance">10,000</p>
+            <span>Available Demo Coins</span>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">🎯</div>
+            <h3>Selected Predictions</h3>
+            <p id="dashboard-bets">0</p>
+            <span>Current Selections</span>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">⚡</div>
+            <h3>Platform Status</h3>
+            <p>Demo Mode</p>
+            <span>Virtual Coins Only</span>
+        </div>
+
+    </div>
+</section>
+
+    <section id="wallet">
+    <h2>My Wallet</h2>
+
+    <div class="wallet-container">
+
+        <div class="wallet-card">
+            <p>ODDSZONE WALLET</p>
+
+            <h3>Available Demo Coins</h3>
+
+            <h1 id="wallet-balance">10,000</h1>
+
+            <p>Manage your virtual demo coins</p>
+
+            <div class="wallet-actions">
+
+                <button onclick="depositDemoCoins()">
+                    + Add Demo Coins
+                </button>
+
+                <button onclick="withdrawDemoCoins()">
+                    - Withdraw Demo Coins
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- DEMO COINS POPUP -->
+<div id="coin-modal" class="coin-modal" style="display: none;">
+
+    <div class="coin-modal-content">
+
+        <h2 id="coin-modal-title">Add Demo Coins</h2>
+
+        <input
+            type="number"
+            id="coin-amount"
+            placeholder="Enter amount"
+            min="1"
+        >
+
+        <button onclick="confirmCoinAction()">
+            Confirm
+        </button>
+
+        <button onclick="closeCoinModal()">
+            Cancel
+        </button>
+
+    </div>
+
+</div>
+
+    </section>
+
+    <section id="statistics">
+        <h2>Match Statistics</h2>
+
+        <div class="stats-container">
+
+            <div class="stats-card">
+                <h3>Home Wins</h3>
+                <p>45%</p>
+            </div>
+
+            <div class="stats-card">
+                <h3>Draws</h3>
+                <p>25%</p>
+            </div>
+
+            <div class="stats-card">
+                <h3>Away Wins</h3>
+                <p>30%</p>
+            </div>
+
+        </div>
+    </section>
+
+   <section id="match-results">
+
+    <h2>Latest Match Results</h2>
+
+    <p class="results-description">
+        Completed sample fixtures and scores.
+    </p>
+
+    <div class="results-container">
+
+        <div class="result-card">
+
+            <div class="result-header">
+                <span>⚽ FOOTBALL</span>
+                <span class="full-time">FULL TIME</span>
+            </div>
+
+            <p class="result-competition">PREMIER LEAGUE</p>
+
+            <div class="result-teams">
+
+                <div class="result-team">
+                    <p>Liverpool</p>
+                    <h2>0</h2>
+                </div>
+
+                <span class="result-separator">VS</span>
+
+                <div class="result-team">
+                    <p>Man City</p>
+                    <h2>3</h2>
+                </div>
+
+            </div>
+
+            <div class="result-footer">
+                <span>11 October 2026</span>
+                <span>SAMPLE RESULT</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <section id="matches">
+        <h2>Available Matches</h2>
+
+        <div class="match-search">
+            <input
+                type="text"
+                id="match-search"
+                placeholder="Search matches or teams..."
+                oninput="searchMatches()"
+            >
+
+            <button onclick="clearMatchSearch()">
+                Clear Search
+            </button>
+        </div>
+
+        <div class="category-buttons">
+            <button onclick="filterMatches('all', this)" class="active">All Matches</button>
+        <button onclick="filterMatches('football', this)">Football</button>
+            <button onclick="filterMatches('basketball', this)">Basketball</button>
+            <button onclick="filterMatches('tennis', this)">Tennis</button>
+            <button onclick="filterMatches('live', this)">Live Matches</button>
+        </div>
+
+        <div class="matches-container">
+
+            <div class="match-card" data-category="football" data-live="false">
+                <h3>Arsenal vs Chelsea</h3>
+                <button onclick="viewMatchDetails('Arsenal vs Chelsea')">Match Details</button>
+                <p class="sport-badge">FOOTBALL</p>
+                <p class="match-status upcoming">UPCOMING</p>
+                <p class="match-date">Sample Date</p>
+                <p class="match-time">18:00</p>
+
+                <button onclick="selectOdds('Arsenal vs Chelsea', 'Arsenal', 2.10)">Arsenal 2.10</button>
+                <button onclick="selectOdds('Arsenal vs Chelsea', 'Draw', 3.20)">Draw 3.20</button>
+                <button onclick="selectOdds('Arsenal vs Chelsea', 'Chelsea', 3.00)">Chelsea 3.00</button>
+            </div>
+
+            <div class="match-card" data-category="football" data-live="false">
+                <h3>Real Madrid vs Barcelona</h3>
+                <button onclick="viewMatchDetails('Real Madrid vs Barcelona')">Match Details</button>
+                <p class="sport-badge">FOOTBALL</p>
+                <p class="match-status upcoming">UPCOMING</p>
+                <p class="match-date">Sample Date</p>
+                <p class="match-time">20:00</p>
+
+                <button onclick="selectOdds('Real Madrid vs Barcelona', 'Real Madrid', 2.30)">Real Madrid 2.30</button>
+                <button onclick="selectOdds('Real Madrid vs Barcelona', 'Draw', 3.40)">Draw 3.40</button>
+                <button onclick="selectOdds('Real Madrid vs Barcelona', 'Barcelona', 2.80)">Barcelona 2.80</button>
+            </div>
+
+            <div class="match-card" data-category="football" data-live="false">
+                <h3>Liverpool vs Man City</h3>
+                <button onclick="viewMatchDetails('Liverpool vs Man City')">Match Details</button>
+                <p class="sport-badge">FOOTBALL</p>
+                <p class="match-status">FULL TIME</p>
+                <p class="match-date">11 October 2026</p>
+                <p class="match-time">17:30 Nigeria time</p>
+                <h2>0 - 3</h2>
+                <p>Completed demo result</p>
+            </div>
+
+            <div class="match-card" data-category="basketball" data-live="false">
+                <h3>LA Lakers vs Golden State Warriors</h3>
+                <button onclick="viewMatchDetails('LA Lakers vs Golden State Warriors')">Match Details</button>
+                <p class="sport-badge">BASKETBALL</p>
+                <p class="match-status upcoming">UPCOMING</p>
+                <p class="match-date">Sample Date</p>
+                <p class="match-time">21:00</p>
+
+                <button onclick="selectOdds('LA Lakers vs Golden State Warriors', 'LA Lakers', 1.85)">LA Lakers 1.85</button>
+                <button onclick="selectOdds('LA Lakers vs Golden State Warriors', 'Golden State Warriors', 2.05)">Warriors 2.05</button>
+            </div>
+
+            <div class="match-card" data-category="tennis" data-live="false">
+                <h3>Jannik Sinner vs Carlos Alcaraz</h3>
+                <button onclick="viewMatchDetails('Jannik Sinner vs Carlos Alcaraz')">Match Details</button>
+                <p class="sport-badge">TENNIS</p>
+                <p class="match-status upcoming">UPCOMING</p>
+                <p class="match-date">Sample Date</p>
+                <p class="match-time">15:00</p>
+
+                <button onclick="selectOdds('Jannik Sinner vs Carlos Alcaraz', 'Jannik Sinner', 1.90)">Sinner 1.90</button>
+                <button onclick="selectOdds('Jannik Sinner vs Carlos Alcaraz', 'Carlos Alcaraz', 1.95)">Alcaraz 1.95</button>
+            </div>
+
+            <div class="match-card" data-category="football" data-live="true">  
+                
+                <h3>Manchester United vs Tottenham</h3>
+                <button onclick="viewMatchDetails('Manchester United vs Tottenham')">Match Details</button>
+                <p class="sport-badge">FOOTBALL</p>
+                <p class="match-status live">LIVE NOW</p>
+                <p class="match-date">Demo Match</p>
+                <p class="match-time">72nd Minute</p>
+
+                <button onclick="selectOdds('Manchester United vs Tottenham', 'Manchester United', 2.00)">Man United 2.00</button>
+                <button onclick="selectOdds('Manchester United vs Tottenham', 'Draw', 3.10)">Draw 3.10</button>
+                <button onclick="selectOdds('Manchester United vs Tottenham', 'Tottenham', 3.20)">Tottenham 3.20</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="bet-slip">
+        <h2>My Bet Slip</h2>
+
+        <div class="betslip-container" id="betslip-container">
+            <div id="bet-list">
+                <p>No predictions selected yet.</p>
+            </div>
+
+            <p>Total Odds: <span id="total-odds">0.00</span></p>
+
+            <label for="stake-amount">Virtual Coin Stake</label>
+            <input
+                type="number"
+                id="stake-amount"
+                min="1"
+                placeholder="Enter demo stake"
+                oninput="calculateReturn()"
+            >
+
+            <p>Potential Return: <span id="potential-return">0</span></p>
+
+            <button onclick="placeDemoBet()">
+                Place Demo Prediction
+            </button>
+
+            <button onclick="clearAllBets()">
+                Clear All
+            </button>
+        </div>
+    </section>
+
+    <section id="transactions">
+        <h2>Recent Activity</h2>
+        
+<h2>Transaction History</h2>
+<p>Your recent demo coin transactions</p>
+
+        <div id="transactions-list">
+            <p>No transactions yet.</p>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About ODDSZONE</h2>
+        <p>
+            ODDSZONE is a sports prediction demonstration platform.
+            It uses sample odds and virtual coins for educational testing.
+            It does not accept real-money bets or deposits.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 ODDSZONE. Demo platform only.</p>
+</footer>
+
+<div id="match-details-modal" class="match-details-modal"
+     onclick="closeMatchDetails()">
+
+    <div class="match-details-content"
+         onclick="event.stopPropagation()">
+
+        <button class="close-details" onclick="closeMatchDetails()">
+            &times;
+        </button>
+
+        <h2 id="details-match-name">Match Details</h2>
+
+        <p id="details-category"></p>
+        <p id="details-date"></p>
+        <p id="details-time"></p>
+        <p id="details-status"></p>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
